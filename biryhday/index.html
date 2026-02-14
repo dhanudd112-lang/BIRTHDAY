@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(-45deg,#0a1a33,#081226,#0d2345,#081a33);
+  background-size:400% 400%;
+  animation:bgMove 15s ease infinite;
+  color:white;
+  overflow-x:hidden;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* LOCK PAGE */
+#lockPage{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:linear-gradient(135deg,#0a1a33,#081226);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  transition:opacity .5s ease;
+}
+
+.lockBox{
+  background:rgba(255,255,255,0.05);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 40px #00c6ff;
+  backdrop-filter:blur(10px);
+  animation:floatLock 3s ease-in-out infinite;
+}
+
+.lockBox input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  width:200px;
+  text-align:center;
+  margin-bottom:15px;
+}
+
+.lockBox button{
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  background:#00c6ff;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 20px #00c6ff;
+}
+
+.errorText{
+  margin-top:10px;
+  color:hotpink;
+}
+
+@keyframes floatLock{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  50%{transform:translateX(5px);}
+  75%{transform:translateX(-5px);}
+  100%{transform:translateX(0);}
+}
+.shake{animation:shake .4s;}
+
+/* Sections */
+.section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  position:relative;
+}
+
+.title{
+  font-family:'Dancing Script',cursive;
+  font-size:38px;
+  text-shadow:0 0 15px #00c6ff,0 0 35px #00c6ff;
+}
+
+.subtitle{
+  font-size:18px;
+  margin-top:15px;
+}
+
+/* YES BUTTON */
+#yesBtn{
+  margin-top:25px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:hotpink;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 0 20px hotpink;
+  opacity:0;
+  transition:opacity .8s ease, transform .3s;
+}
+
+#yesBtn.show{
+  opacity:1;
+}
+
+#yesBtn:hover{
+  box-shadow:0 0 45px hotpink;
+  transform:scale(1.1);
+}
+
+/* Side Photos */
+.sidePhoto{
+  position:absolute;
+  width:180px;
+  height:220px;
+  border-radius:25px;
+  overflow:hidden;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.sidePhoto img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+@keyframes glowPulse{
+  0%{box-shadow:0 0 20px hotpink;}
+  50%{box-shadow:0 0 50px hotpink;}
+  100%{box-shadow:0 0 20px hotpink;}
+}
+
+.leftPhoto{
+  left:8%;
+  transform:translateY(-50%) rotate(-10deg);
+  animation:glowPulse 3s infinite;
+}
+.rightPhoto{
+  right:8%;
+  transform:translateY(-50%) rotate(10deg);
+  animation:glowPulse 3s infinite;
+}
+
+/* PAGE 2 */
+.gallery{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:18px;
+  margin-top:30px;
+}
+
+.photo{
+  width:130px;
+  height:170px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 0 20px #00c6ff;
+  opacity:0;
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.fadeIn{
+  animation:fadeUp 1s forwards;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.generalBtn{
+  margin-top:25px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#00c6ff;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(0,198,255,.7);
+}
+
+/* PAGE 3 */
+.thirdWrapper{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:50px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.thirdPhoto{
+  width:150px;
+  height:200px;
+  border-radius:20px;
+  overflow:hidden;
+  animation:glowPulse 3s infinite;
+}
+
+.thirdPhoto img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.message-box{
+  padding:20px;
+  width:280px;
+  min-height:60px;
+  background:rgba(255,255,255,.08);
+  border-radius:15px;
+  font-size:18px;
+  text-shadow:0 0 15px gold;
+  box-shadow:0 0 25px gold;
+  color:gold;
+}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  font-size:20px;
+  animation:heartFly 1s ease-out forwards;
+}
+@keyframes heartFly{
+  from{transform:translateY(0) scale(1);opacity:1;}
+  to{transform:translateY(-100px) scale(1.5);opacity:0;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOCK PAGE -->
+<div id="lockPage">
+  <div class="lockBox">
+    <h2>🔒 Private Birthday Surprise</h2>
+    <input type="password" id="lockInput" placeholder="Enter Password">
+    <br>
+    <button onclick="unlockPage()">Unlock 💙</button>
+    <div class="errorText" id="lockError"></div>
+  </div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="section" id="page1">
+
+<div class="sidePhoto leftPhoto">
+<img src="page1left.jpg">
+</div>
+
+<div class="sidePhoto rightPhoto">
+<img src="page1right.jpg">
+</div>
+
+<div class="title" id="mainTitle"></div>
+
+<div id="question" style="display:none;">
+<div class="subtitle" id="questionText"></div>
+<button id="yesBtn" onclick="goPage2()">Yes ❤️</button>
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="section" id="page2" style="display:none;">
+<div class="subtitle" id="introText"></div>
+<div class="title" id="ashaTitle"></div>
+
+<div class="gallery">
+<div class="photo"><img src="p2_1.jpg"></div>
+<div class="photo"><img src="p2_2.jpg"></div>
+<div class="photo"><img src="p2_3.jpg"></div>
+<div class="photo"><img src="p2_4.jpg"></div>
+<div class="photo"><img src="p2_5.jpg"></div>
+</div>
+
+<button class="generalBtn" id="nextBtn" style="display:none;" onclick="goPage3()">soruna inga amuku 💙</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="section" id="page3" style="display:none;">
+<div class="title" id="finalTitle"></div>
+
+<div class="thirdWrapper">
+<div class="thirdPhoto"><img src="page3left.jpg"></div>
+<div class="message-box" id="goldBox"></div>
+<div class="thirdPhoto"><img src="page3right.jpg"></div>
+</div>
+</div>
+
+<script>
+
+/* LOCK */
+function unlockPage(){
+  const correctPassword="soruna2";
+  const input=document.getElementById("lockInput").value;
+  const box=document.querySelector(".lockBox");
+
+  if(input===correctPassword){
+    document.getElementById("lockPage").style.opacity="0";
+    setTimeout(()=>{document.getElementById("lockPage").style.display="none";},500);
+  }else{
+    document.getElementById("lockError").innerText="Wrong Password 💔";
+    box.classList.add("shake");
+    setTimeout(()=>box.classList.remove("shake"),400);
+  }
+}
+
+/* Typing */
+function typeEffect(text,element,speed,callback){
+ let i=0;element.innerHTML="";
+ function typing(){
+  if(i<text.length){
+   element.innerHTML+=text.charAt(i);
+   i++;setTimeout(typing,speed);
+  }else if(callback){callback();}
+ }
+ typing();
+}
+
+/* PAGE 1 */
+typeEffect("Happy Birthday",
+document.getElementById("mainTitle"),
+110,
+function(){
+document.getElementById("question").style.display="block";
+
+typeEffect("Are you the birthday girl? 💙",
+document.getElementById("questionText"),
+70,
+function(){
+document.getElementById("yesBtn").classList.add("show");
+});
+});
+
+/* Hearts */
+function createHearts(){
+ for(let i=0;i<20;i++){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=(window.innerWidth/2+(Math.random()*200-100))+"px";
+  heart.style.top=(window.innerHeight/2)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),1000);
+ }
+}
+
+/* PAGE 2 */
+function goPage2(){
+ createHearts();
+ setTimeout(()=>{
+ document.getElementById("page1").style.display="none";
+ document.getElementById("page2").style.display="flex";
+
+ typeEffect("In a world full of stars... there was one girl who shines brighter than all 💙",
+ document.getElementById("introText"),
+ 60,
+ function(){
+ typeEffect("Happy Birthday asha",
+ document.getElementById("ashaTitle"),
+ 90,
+ function(){animatePhotos();});
+ });
+ },600);
+}
+
+function animatePhotos(){
+let photos=document.querySelectorAll(".photo");
+photos.forEach((p,i)=>{
+setTimeout(()=>{
+p.classList.add("fadeIn");
+if(i===photos.length-1){
+setTimeout(()=>{
+document.getElementById("nextBtn").style.display="inline-block";
+},700);
+}
+},i*500);
+});
+}
+
+/* PAGE 3 */
+function goPage3(){
+document.getElementById("page2").style.display="none";
+document.getElementById("page3").style.display="flex";
+
+typeEffect("HAPPY BIRTHDAY MY mine lve you 💙",
+document.getElementById("finalTitle"),
+90,
+function(){
+typeEffect("Happy birthday my dr soruna onaku happy ya iruko illayo ana na romba happy pa na yaruko ivolo pani illa ni special enaku ye nu teriu onaku ❤️ so happy birthday inda varuso romba happy ya irukanu ni asa patadu ella kedakanu ❤️‍🩹 happy birthday ( peii,naii,pandi,korangu) happy birthday 🎂❤️‍🩹 lve you 💛",
+document.getElementById("goldBox"),
+70);
+});
+}
+
+</script>
+
+</body>
+</html>
